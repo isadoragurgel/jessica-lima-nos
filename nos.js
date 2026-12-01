@@ -202,6 +202,9 @@ function useRecurring(id){const r=byId(S.recurring,id);if(!r)return;if(paidForMo
 async function archiveRecurring(id){if(!confirm('Arquivar este fixo? Os movimentos já registados serão preservados.'))return;try{const {error:e}=await S.db.from('nos_recurring').update({active:false}).eq('id',id).eq('household_id',S.household);if(e)throw e;await load();note('Fixo arquivado.')}catch(e){error(e)}}
 
 function renderCharts(){
+ const goals=S.goals.filter(g=>!g.archived);
+ $('reportGoals').innerHTML=goals.length?'<div class="report-goals-count">'+goals.filter(g=>Number(g.target_amount)>0&&Number(g.current_amount)>=Number(g.target_amount)).length+' de '+goals.length+' metas concluídas</div>'+goals.map(g=>{const target=Number(g.target_amount)||0,current=Number(g.current_amount)||0,pct=target>0?Math.max(0,Math.min(100,current/target*100)):0,done=target>0&&current>=target;return '<div class="report-goal-row"><div class="report-goal-heading"><b>'+esc(g.title)+'</b><strong>'+ (done?'✓ Concluída':goalPercent(g)+'%')+'</strong></div><div class="report-goal-track" role="progressbar" aria-label="'+esc(g.title)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct.toFixed(1)+'"><div class="'+(done?'complete':'')+'" style="width:'+pct.toFixed(1)+'%"></div></div><div class="report-goal-values"><span>'+euro(current)+' de '+euro(target)+'</span><span>Falta '+euro(Math.max(0,target-current))+'</span></div>'+(g.target_date?'<small>Prazo: '+esc(g.target_date.split('-').reverse().join('/'))+'</small>':'')+'</div>'}).join(''):'<p class="empty">Nenhuma meta cadastrada.</p>';
+
  const expenses=reportTx().filter(t=>t.kind==='expense');
  const totals=new Map();for(const t of expenses){for(const part of categoryParts(t)){const name=byId(S.categories,part.category_id)?.name||'Sem categoria';totals.set(name,(totals.get(name)||0)+Number(part.amount));}}
  const entries=[...totals].sort((a,b)=>b[1]-a[1]);const sum=entries.reduce((n,x)=>n+x[1],0);
