@@ -678,3 +678,5 @@ html,body{max-width:100%;overflow-x:clip}
 #relatorios .report-evolution{margin:18px 0;grid-row:auto}.evolution-line{max-height:250px}.evolution-values{font-size:12px;color:#617680;margin-top:8px}.evolution-values summary{cursor:pointer}#relatorios .finance-legend span:nth-child(2){color:#d78e72}
 
 .budget-delta{display:inline-block;margin-left:6px;font-weight:500;white-space:nowrap}.budget-delta.above{color:#b86b52}.budget-delta.below{color:#38715b}.budget-delta.equal{color:#617680}
+
+@media(max-width:650px){.budget-limit-row>div:first-child{display:flex;flex-direction:column;align-items:stretch;gap:4px}.budget-limit-row>div:first-child>small{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;width:100%;font-size:12px}.budget-limit-row .budget-delta{margin-left:auto;font-size:12px}}
