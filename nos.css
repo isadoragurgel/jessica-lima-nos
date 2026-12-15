@@ -688,3 +688,6 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;backg
 .headright #newSpace:hover,.headright #openInvites:hover{filter:brightness(.96)}
 .investment-disclosure summary::after{content:'';display:block;width:9px;height:9px;box-sizing:border-box;border-right:2px solid #6f8690;border-bottom:2px solid #6f8690;transform:translateY(-2px) rotate(45deg);flex:0 0 9px;margin:0 3px 0 2px}
 .investment-disclosure[open] summary::after{content:'';transform:translateY(2px) rotate(225deg)}
+
+/* Títulos na mesma família tipográfica de Investimentos; marca preservada. */
+h1,h2,h3,h4,h5,h6{font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-style:normal;font-weight:700;letter-spacing:-.025em}
