@@ -680,3 +680,11 @@ html,body{max-width:100%;overflow-x:clip}
 .budget-delta{display:inline-block;margin-left:6px;font-weight:500;white-space:nowrap}.budget-delta.above{color:#b86b52}.budget-delta.below{color:#38715b}.budget-delta.equal{color:#617680}
 
 @media(max-width:650px){.budget-limit-row>div:first-child{display:flex;flex-direction:column;align-items:stretch;gap:4px}.budget-limit-row>div:first-child>small{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;width:100%;font-size:12px}.budget-limit-row .budget-delta{margin-left:auto;font-size:12px}}
+
+/* Refinos visuais: planejamento, seletores e cabeçalho. */
+#inicio #goalsSummary+h3{border-top:1px solid var(--border);padding-top:20px;margin-top:24px}
+select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%231A324B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px 14px;padding-right:34px!important}
+.headright #newSpace,.headright #openInvites{background:var(--terracotta)!important;color:var(--navy)!important;border-color:transparent!important}
+.headright #newSpace:hover,.headright #openInvites:hover{filter:brightness(.96)}
+.investment-disclosure summary::after{content:'';display:block;width:9px;height:9px;box-sizing:border-box;border-right:2px solid #6f8690;border-bottom:2px solid #6f8690;transform:translateY(-2px) rotate(45deg);flex:0 0 9px;margin:0 3px 0 2px}
+.investment-disclosure[open] summary::after{content:'';transform:translateY(2px) rotate(225deg)}
